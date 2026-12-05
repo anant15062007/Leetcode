@@ -1,0 +1,17 @@
+class Solution:
+    def isPowerOfTwo(self, n: int) -> bool:
+
+        a = 1
+        if n <= 0:
+            return False
+
+        def multiply(a: int):
+            if a == n:
+                return True
+            elif n>a:
+                a = a * 2
+                return multiply(a)
+            elif n<a:
+                return False
+
+        return multiply(a)
