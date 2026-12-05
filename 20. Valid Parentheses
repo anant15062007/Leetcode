@@ -1,0 +1,38 @@
+class Solution:
+    def isValid(self, s: str) -> bool:
+        
+        close_list = [")", "}", "]"]
+        s_list = list(s)
+        listOfOpenBrackets = []
+
+        for i in s_list:
+            if i in close_list:
+                if len(listOfOpenBrackets) == 0:
+                    print("Issue no open bracket")
+                    return False
+                elif i == self.opposite_of(listOfOpenBrackets[-1]):
+                    listOfOpenBrackets.pop()
+                    continue
+                else:
+                    print("Not opposite")
+                    return False
+            else:
+                listOfOpenBrackets.append(i)
+
+        if len(listOfOpenBrackets) != 0:
+            print("Error")
+            return False
+        
+        return True
+
+    def opposite_of(self, c: chr) -> chr:
+        match c:
+            case '(':
+                return ')'
+            case '{':
+                return '}'
+            case '[':
+                return ']'
+            case _:  # The wildcard (Default case)
+                print("Unknown character passed")
+                return '-'
